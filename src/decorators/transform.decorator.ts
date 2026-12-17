@@ -53,6 +53,17 @@ export function ToBoolean(): PropertyDecorator {
   });
 }
 
+export function ToNumber(): PropertyDecorator {
+  return Transform((value) => {
+    if (typeof value === 'number') return value;
+    if (typeof value !== 'string') return value;
+    const trimmed = value.trim();
+    if (trimmed === '') return value;
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) ? parsed : value;
+  });
+}
+
 export function ToDate(): PropertyDecorator {
   return Transform((value) => {
     if (value instanceof Date) return value;

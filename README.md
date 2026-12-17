@@ -10,9 +10,6 @@ Part of the [Orbit framework](https://github.com/galaxy-orbit/packages) — a Ne
 ```bash
 bun add @galaxy-stack/orbit-common
 ```
-
-# @galaxy-stack/orbit-common
-
 ## Mô tả
 Package chứa các decorators, pipes, guards, interceptors và exceptions dùng chung trong Orbit framework.
 

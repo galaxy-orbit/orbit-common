@@ -9,8 +9,10 @@ export interface CallHandler<T = any> {
 }
 
 export interface OrbitInterceptor<T = any, R = any> {
-  intercept(context: ExecutionContext, next: CallHandler<T>): Promise<R>;
+  intercept(context: ExecutionContext, next: CallHandler<T>): Promise<R> | R;
 }
+
+export type NestInterceptor<T = any, R = any> = OrbitInterceptor<T, R>;
 
 export function UseInterceptors(...interceptors: (Type<OrbitInterceptor> | OrbitInterceptor)[]): MethodDecorator & ClassDecorator {
   const decorator = (
@@ -23,7 +25,7 @@ export function UseInterceptors(...interceptors: (Type<OrbitInterceptor> | Orbit
       Reflect.defineMetadata(INTERCEPTORS_KEY, [...interceptors, ...existing], target, propertyKey);
       return descriptor;
     }
-    
+
     const existing = Reflect.getMetadata(INTERCEPTORS_KEY, target) || [];
     Reflect.defineMetadata(INTERCEPTORS_KEY, [...interceptors, ...existing], target);
   };

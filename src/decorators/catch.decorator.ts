@@ -1,20 +1,11 @@
 import 'reflect-metadata';
 import type { Type } from '../interfaces/type.interface';
+import type { ArgumentsHost } from '../interfaces/execution-context.interface';
+
+export type { ArgumentsHost, HttpArgumentsHost, ExecutionContext } from '../interfaces/execution-context.interface';
 
 const EXCEPTION_FILTERS_KEY = 'orbit:exception-filters';
 const CATCH_KEY = 'orbit:catch';
-
-export interface ArgumentsHost {
-  getArgs<T extends any[] = any[]>(): T;
-  getArgByIndex<T = any>(index: number): T;
-  getType<T extends string = string>(): T;
-}
-
-export interface HttpArgumentsHost {
-  getRequest<T = any>(): T;
-  getResponse<T = any>(): T;
-  getNext<T = any>(): T;
-}
 
 export interface ExceptionFilter<T = any> {
   catch(exception: T, host: ArgumentsHost): any;
@@ -37,7 +28,7 @@ export function UseFilters(...filters: (Type<ExceptionFilter> | ExceptionFilter)
       Reflect.defineMetadata(EXCEPTION_FILTERS_KEY, [...filters, ...existing], target, propertyKey);
       return descriptor;
     }
-    
+
     const existing = Reflect.getMetadata(EXCEPTION_FILTERS_KEY, target) || [];
     Reflect.defineMetadata(EXCEPTION_FILTERS_KEY, [...filters, ...existing], target);
   };
