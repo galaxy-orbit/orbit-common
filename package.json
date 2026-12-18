@@ -1,6 +1,6 @@
 {
   "name": "@galaxy-stack/orbit-common",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Common decorators, pipes, guards, interceptors for Orbit",
   "type": "module",
   "main": "./dist/index.js",

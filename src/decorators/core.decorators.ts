@@ -3,6 +3,7 @@ import type { Type } from '../interfaces/type.interface';
 import type { ModuleMetadata } from '../interfaces/module.interface';
 import type { InjectionToken } from '../interfaces/type.interface';
 import { ParamType, getParamMetadata } from './params.decorator';
+import { VERSION_METADATA, type VersionValue } from './version.decorator';
 
 const ROUTE_PARAMS_KEY = 'orbit:route:params';
 
@@ -28,6 +29,11 @@ export interface ControllerOptions {
   path?: string;
   /** Required Host header (exact match or `*.example.com` wildcard). */
   host?: string | string[];
+  /**
+   * API version(s) handled by every route in this controller. A handler-level
+   * `@Version()` overrides it. Requires `app.enableVersioning()`.
+   */
+  version?: VersionValue;
 }
 
 /**
@@ -44,6 +50,9 @@ export function Controller(prefixOrOptions: string | ControllerOptions = ''): Cl
     Reflect.defineMetadata(COMMON_METADATA_KEYS.CONTROLLER, options.path ?? '', target);
     if (options.host !== undefined) {
       Reflect.defineMetadata(COMMON_METADATA_KEYS.CONTROLLER_HOST, options.host, target);
+    }
+    if (options.version !== undefined) {
+      Reflect.defineMetadata(VERSION_METADATA, options.version, target);
     }
   };
 }

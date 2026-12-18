@@ -55,6 +55,28 @@ describe('common core decorators', () => {
     expect(Reflector.getControllerPath(AdminsController)).toBe('admins');
     expect(Reflector.getControllerHost(AdminsController)).toBe('admin.example.com');
     expect(Reflector.getControllerPath(RootController)).toBe('');
+    // Versioning metadata is only written when the option is provided.
+    expect(Reflect.getMetadata(VERSION_METADATA, UsersController)).toBeUndefined();
+  });
+
+  test('Controller({ version }) stores VERSION_METADATA on the controller class', () => {
+    @Controller({ path: 'v1-users', version: '1' })
+    class V1Controller {}
+
+    @Controller({ version: ['1', '2'] })
+    class MultiVersionController {}
+
+    @Controller({ version: VERSION_NEUTRAL })
+    class NeutralController {}
+
+    @Controller({ path: 'plain' })
+    class PlainController {}
+
+    expect(Reflect.getMetadata(VERSION_METADATA, V1Controller)).toBe('1');
+    expect(Reflect.getMetadata(VERSION_METADATA, MultiVersionController)).toEqual(['1', '2']);
+    expect(Reflect.getMetadata(VERSION_METADATA, NeutralController)).toBe(VERSION_NEUTRAL);
+    expect(Reflect.getMetadata(VERSION_METADATA, PlainController)).toBeUndefined();
+    expect(Reflector.getControllerPath(V1Controller)).toBe('v1-users');
   });
 
   test('Module stores metadata; global flag; Global() is equivalent', () => {
